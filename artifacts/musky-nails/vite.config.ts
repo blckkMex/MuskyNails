@@ -3,6 +3,8 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import path from "path";
 
+const port = process.env.PORT ? Number(process.env.PORT) : 3000;
+
 export default defineConfig({
   plugins: [
     react(),
@@ -21,6 +23,13 @@ export default defineConfig({
   },
   server: {
     host: "0.0.0.0",
-    port: 3000,
+    port,
+    strictPort: true,
+    allowedHosts: true,
+  },
+  preview: {
+    host: "0.0.0.0",
+    port,
+    allowedHosts: true,
   },
 });
