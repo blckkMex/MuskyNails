@@ -1,0 +1,851 @@
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  MUSKY NAILS — EMERGENT UPLOAD PROMPT
+  Copy everything below this line and paste it into Emergent
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Build and deploy a complete, production-ready single-page website for a nail salon called "Musky Nails", located in Ahmedabad, Gujarat. Use the exact HTML, CSS, and JavaScript code provided below. Do not change any logic, layout, or functionality — deploy it exactly as written.
+
+---
+
+BUSINESS DETAILS (real, from Instagram @musky_nails_9):
+- Location: Ahmedabad, Gujarat
+- Phone/Booking: 8735001988
+- Instagram: @musky_nails_9
+- Brand tagline (from logo): "Love Your Nails"
+- Hero tagline: "Your nails aren't going to change the world, but the woman who wears them will."
+- Promo: 20% off for new clients
+
+REAL SERVICES & PRICES:
+- Gel Polish on Hand — ₹499
+- Gel Polish on Feet — ₹499
+- Temporary Extension — ₹799
+- Permanent Extension — ₹999
+- Acrylic Extension — ₹999
+- Polygel Extension — ₹1,199
+- Dry Manicure, Hand Spa, Polish Change, Dry Pedicure — on request
+
+---
+
+TECH REQUIREMENTS:
+- Pure HTML + CSS + JavaScript (no frameworks, no build tools)
+- Google Fonts CDN for typography (already in code)
+- localStorage for data persistence (already implemented)
+- Fully mobile responsive
+- No backend required
+
+---
+
+DESIGN SYSTEM:
+- Theme: Clean monochrome black & white, matching the brand logo (a circular badge with 'Love Your Nails' and 'Musky Nails' in bold black text on white)
+- Background: #FAFAF8 (soft warm white, easy on the eyes)
+- Surface: #F0EFEB
+- Accent/Text: #1A1A1A (near-black)
+- Secondary: #4D4D4D (dark gray)
+- Muted: #777777
+- Card: #FFFFFF
+- Fonts: Playfair Display (headings) + DM Sans (body) + Cormorant Garamond (italic labels)
+- Buttons are solid black with white text, mirroring the logo's high-contrast badge style
+
+---
+
+WHAT THIS WEBSITE INCLUDES:
+1. Sticky navbar with blur-on-scroll effect
+2. Full-screen animated hero section with real tagline
+3. Infinite scrolling marquee ticker of real services
+4. Services grid with real prices (editable from Admin Panel)
+5. Masonry photo gallery (add photos from Admin Panel)
+6. Client reviews carousel + public review submission form
+7. About section titled 'Love Your Nails' with stats
+8. Appointment booking form with 20% new-client promo badge
+9. Footer with real phone, Instagram, and Ahmedabad location
+10. Floating WhatsApp button linked to 8735001988
+11. ⚙️ Admin Panel (gear icon, bottom-right) with tabs for:
+    - Services management
+    - Gallery management
+    - Reviews management
+    - Content editing (hero text, about, taglines, WhatsApp number, Instagram handle)
+    - Theme customization (live color pickers)
+
+---
+
+DEPLOY THIS EXACT CODE:
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Musky Nails</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&family=Cormorant+Garamond:ital,wght@1,300;1,500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #FAFAF8;
+    --surface: #F0EFEB;
+    --rose: #1A1A1A;
+    --mauve: #4D4D4D;
+    --cream: #1A1A1A;
+    --muted: #777777;
+    --card: #FFFFFF;
+    --border: rgba(26,26,26,0.12);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg);color:var(--cream);font-family:'DM Sans',sans-serif;overflow-x:hidden;}
+
+  /* ── NAVBAR ── */
+  nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between;transition:all .4s;background:transparent;}
+  nav.scrolled{background:rgba(250,250,248,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);}
+  .nav-logo{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--rose);letter-spacing:.04em;}
+  .nav-logo span{color:var(--cream);}
+  .nav-links{display:flex;gap:2rem;list-style:none;}
+  .nav-links a{color:var(--muted);text-decoration:none;font-size:.9rem;letter-spacing:.05em;transition:color .3s;}
+  .nav-links a:hover{color:var(--rose);}
+  .nav-cta{background:transparent;border:1px solid var(--rose);color:var(--rose);padding:.5rem 1.2rem;border-radius:50px;font-family:'DM Sans',sans-serif;font-size:.85rem;cursor:pointer;transition:all .3s;}
+  .nav-cta:hover{background:var(--rose);color:var(--bg);}
+  .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;}
+  .hamburger span{width:24px;height:2px;background:var(--cream);transition:all .3s;}
+  .mobile-menu{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:var(--bg);z-index:999;flex-direction:column;align-items:center;justify-content:center;gap:2rem;}
+  .mobile-menu.open{display:flex;}
+  .mobile-menu a{color:var(--cream);text-decoration:none;font-size:1.5rem;font-family:'Playfair Display',serif;}
+  .close-menu{position:absolute;top:1.5rem;right:2rem;background:none;border:none;color:var(--cream);font-size:1.5rem;cursor:pointer;}
+
+  /* ── HERO ── */
+  .hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:2rem;position:relative;overflow:hidden;}
+  .hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 60% 40%,rgba(26,26,26,.05) 0%,transparent 70%),radial-gradient(ellipse at 20% 80%,rgba(26,26,26,.03) 0%,transparent 60%);z-index:0;}
+  .hero-grain{position:absolute;inset:0;opacity:.04;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");z-index:0;}
+  .hero-content{position:relative;z-index:1;max-width:700px;}
+  .hero-eyebrow{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--rose);font-size:1.1rem;letter-spacing:.15em;margin-bottom:1.2rem;opacity:0;animation:fadeUp .8s .3s forwards;}
+  .hero-title{font-family:'Playfair Display',serif;font-size:clamp(3rem,8vw,5.5rem);line-height:1.1;margin-bottom:1.5rem;opacity:0;animation:fadeUp .8s .5s forwards;}
+  .hero-title em{font-style:italic;color:var(--rose);}
+  .hero-sub{color:var(--muted);font-size:1.05rem;line-height:1.7;margin-bottom:2.5rem;opacity:0;animation:fadeUp .8s .7s forwards;}
+  .hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;opacity:0;animation:fadeUp .8s .9s forwards;}
+  .btn-primary{background:var(--rose);color:var(--bg);padding:.8rem 2rem;border-radius:50px;border:none;font-family:'DM Sans',sans-serif;font-size:.95rem;font-weight:500;cursor:pointer;transition:all .3s;}
+  .btn-primary:hover{background:var(--mauve);transform:translateY(-2px);}
+  .btn-ghost{background:transparent;border:1px solid var(--border);color:var(--cream);padding:.8rem 2rem;border-radius:50px;font-family:'DM Sans',sans-serif;font-size:.95rem;cursor:pointer;transition:all .3s;}
+  .btn-ghost:hover{border-color:var(--rose);color:var(--rose);}
+  .scroll-arrow{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);animation:bounce 2s infinite;color:var(--rose);font-size:1.5rem;z-index:1;}
+
+  /* ── MARQUEE ── */
+  .marquee-wrap{overflow:hidden;padding:.8rem 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--surface);}
+  .marquee-track{display:flex;gap:0;white-space:nowrap;animation:marquee 25s linear infinite;}
+  .marquee-track span{color:var(--rose);font-size:.85rem;letter-spacing:.12em;padding:0 2rem;}
+
+  /* ── SECTIONS ── */
+  section{padding:5rem 2rem;}
+  .section-label{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--rose);font-size:.95rem;letter-spacing:.18em;display:block;margin-bottom:.8rem;}
+  .section-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3rem);margin-bottom:1rem;}
+  .section-sub{color:var(--muted);max-width:500px;line-height:1.7;margin-bottom:3rem;}
+  .center{text-align:center;}
+  .center .section-sub{margin-inline:auto;}
+
+  /* ── SERVICES ── */
+  .services-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem;max-width:1100px;margin:0 auto;}
+  .service-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:2rem;transition:all .3s;position:relative;overflow:hidden;}
+  .service-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(201,149,106,.05),transparent);opacity:0;transition:.3s;}
+  .service-card:hover{transform:translateY(-4px);border-color:var(--rose);box-shadow:0 0 30px rgba(201,149,106,.1);}
+  .service-card:hover::before{opacity:1;}
+  .service-icon{font-size:2rem;margin-bottom:1rem;}
+  .service-name{font-family:'Playfair Display',serif;font-size:1.2rem;margin-bottom:.5rem;}
+  .service-desc{color:var(--muted);font-size:.9rem;line-height:1.6;margin-bottom:1rem;}
+  .service-price{color:var(--rose);font-weight:500;font-size:1rem;}
+
+  /* ── GALLERY ── */
+  .gallery-grid{columns:3;gap:1rem;max-width:1100px;margin:0 auto;}
+  .gallery-item{break-inside:avoid;margin-bottom:1rem;position:relative;overflow:hidden;border-radius:12px;cursor:pointer;}
+  .gallery-item img{width:100%;display:block;transition:transform .4s;}
+  .gallery-overlay{position:absolute;inset:0;background:rgba(255,255,255,.25);opacity:0;transition:.3s;display:flex;align-items:center;justify-content:center;}
+  .gallery-overlay span{color:#fff;font-size:1.5rem;}
+  .gallery-item:hover img{transform:scale(1.05);}
+  .gallery-item:hover .gallery-overlay{opacity:1;}
+
+  /* ── REVIEWS ── */
+  .reviews-track{display:flex;gap:1.5rem;overflow-x:auto;padding-bottom:1rem;scroll-snap-type:x mandatory;max-width:1100px;margin:0 auto;}
+  .reviews-track::-webkit-scrollbar{height:4px;}
+  .reviews-track::-webkit-scrollbar-track{background:var(--surface);}
+  .reviews-track::-webkit-scrollbar-thumb{background:var(--rose);border-radius:2px;}
+  .review-card{min-width:320px;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.8rem;scroll-snap-align:start;flex-shrink:0;backdrop-filter:blur(4px);}
+  .stars{color:var(--rose);font-size:1.1rem;margin-bottom:.8rem;letter-spacing:.1em;}
+  .review-text{color:var(--muted);font-size:.95rem;line-height:1.7;margin-bottom:1rem;font-style:italic;}
+  .review-author{font-weight:500;font-size:.9rem;}
+
+  /* ── BOOKING ── */
+  .booking-section{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+  .booking-inner{max-width:600px;margin:0 auto;text-align:center;}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2rem;text-align:left;}
+  .form-group{display:flex;flex-direction:column;gap:.4rem;}
+  .form-group.full{grid-column:1/-1;}
+  .form-group label{font-size:.8rem;color:var(--muted);letter-spacing:.08em;}
+  .form-group input,.form-group select,.form-group textarea{background:var(--card);border:1px solid var(--border);color:var(--cream);padding:.75rem 1rem;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:.9rem;outline:none;transition:border .3s;}
+  .form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--rose);}
+  .form-group select option{background:var(--card);}
+  .form-group textarea{resize:vertical;min-height:90px;}
+  .submit-btn{width:100%;margin-top:1.2rem;padding:1rem;background:var(--rose);border:none;color:var(--bg);font-family:'Playfair Display',serif;font-size:1.1rem;border-radius:50px;cursor:pointer;transition:all .3s;}
+  .submit-btn:hover{background:var(--mauve);}
+
+  /* ── FOOTER ── */
+  footer{padding:3rem 2rem;border-top:1px solid var(--border);display:grid;grid-template-columns:2fr 1fr 1fr;gap:2rem;max-width:1100px;margin:0 auto;}
+  .footer-brand .nav-logo{font-size:1.8rem;display:block;margin-bottom:.8rem;}
+  .footer-tagline{color:var(--muted);font-size:.9rem;line-height:1.6;}
+  .footer-col h4{color:var(--rose);font-size:.8rem;letter-spacing:.15em;margin-bottom:1rem;}
+  .footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.6rem;}
+  .footer-col ul a{color:var(--muted);text-decoration:none;font-size:.9rem;transition:color .3s;}
+  .footer-col ul a:hover{color:var(--cream);}
+  .socials{display:flex;gap:1rem;margin-top:1.5rem;}
+  .social-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--muted);text-decoration:none;font-size:1rem;transition:all .3s;}
+  .social-btn:hover{border-color:var(--rose);color:var(--rose);}
+  .footer-bottom{text-align:center;padding:1.5rem 2rem;border-top:1px solid var(--border);color:var(--muted);font-size:.8rem;}
+
+  /* ── ADMIN PANEL ── */
+  .admin-fab{position:fixed;bottom:2rem;right:2rem;width:52px;height:52px;background:var(--rose);border:none;border-radius:50%;color:var(--bg);font-size:1.3rem;cursor:pointer;z-index:900;box-shadow:0 4px 20px rgba(26,26,26,.25);transition:all .3s;}
+  .admin-fab:hover{background:var(--mauve);transform:scale(1.1);}
+  .admin-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:1100;align-items:center;justify-content:center;}
+  .admin-overlay.open{display:flex;}
+  .admin-panel{background:var(--surface);border:1px solid var(--border);border-radius:20px;width:min(700px,95vw);max-height:90vh;overflow-y:auto;padding:2rem;}
+  .admin-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:2rem;}
+  .admin-header h2{font-family:'Playfair Display',serif;font-size:1.5rem;}
+  .admin-close{background:none;border:none;color:var(--muted);font-size:1.5rem;cursor:pointer;}
+  .admin-tabs{display:flex;gap:.5rem;margin-bottom:2rem;flex-wrap:wrap;}
+  .tab-btn{padding:.5rem 1.2rem;border-radius:50px;border:1px solid var(--border);background:none;color:var(--muted);font-family:'DM Sans',sans-serif;font-size:.85rem;cursor:pointer;transition:all .3s;}
+  .tab-btn.active{background:var(--rose);color:var(--bg);border-color:var(--rose);}
+  .tab-content{display:none;}
+  .tab-content.active{display:block;}
+  .admin-field{display:flex;flex-direction:column;gap:.4rem;margin-bottom:1rem;}
+  .admin-field label{font-size:.8rem;color:var(--muted);letter-spacing:.08em;}
+  .admin-field input,.admin-field textarea,.admin-field select{background:var(--card);border:1px solid var(--border);color:var(--cream);padding:.7rem 1rem;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:.9rem;outline:none;transition:border .3s;width:100%;}
+  .admin-field input:focus,.admin-field textarea:focus,.admin-field select:focus{border-color:var(--rose);}
+  .admin-field textarea{min-height:80px;resize:vertical;}
+  .admin-field select option{background:var(--card);}
+  .admin-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+  .admin-btn{padding:.65rem 1.5rem;border-radius:50px;border:none;font-family:'DM Sans',sans-serif;font-size:.9rem;cursor:pointer;transition:all .3s;}
+  .admin-btn.primary{background:var(--rose);color:var(--bg);}
+  .admin-btn.primary:hover{background:var(--mauve);}
+  .admin-btn.danger{background:transparent;border:1px solid #c0392b;color:#c0392b;}
+  .admin-btn.danger:hover{background:#c0392b;color:#fff;}
+  .admin-list{display:flex;flex-direction:column;gap:.8rem;margin-top:1.5rem;}
+  .admin-item{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;}
+  .admin-item-info{flex:1;}
+  .admin-item-info strong{display:block;margin-bottom:.2rem;}
+  .admin-item-info small{color:var(--muted);font-size:.8rem;}
+  .admin-item-actions{display:flex;gap:.5rem;}
+  .color-picker-row{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;}
+  .color-swatch{width:40px;height:40px;border-radius:8px;border:2px solid var(--border);cursor:pointer;}
+  .preview-img{max-height:60px;border-radius:6px;object-fit:cover;}
+  .toast{position:fixed;bottom:6rem;right:2rem;background:var(--rose);color:var(--bg);padding:.8rem 1.5rem;border-radius:50px;font-size:.9rem;z-index:2000;opacity:0;transform:translateY(10px);transition:all .4s;pointer-events:none;}
+  .toast.show{opacity:1;transform:translateY(0);}
+
+  /* ── WHATSAPP ── */
+  .wa-fab{position:fixed;bottom:2rem;left:2rem;width:52px;height:52px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.4rem;z-index:900;box-shadow:0 4px 20px rgba(37,211,102,.4);text-decoration:none;transition:transform .3s;}
+  .wa-fab:hover{transform:scale(1.1);}
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+  @keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0);}50%{transform:translateX(-50%) translateY(8px);}}
+  @keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}};
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s;}
+  .reveal.visible{opacity:1;transform:translateY(0);}
+
+  /* ── RESPONSIVE ── */
+  @media(max-width:768px){
+    .nav-links,.nav-cta{display:none;}
+    .hamburger{display:flex;}
+    .gallery-grid{columns:2;}
+    footer{grid-template-columns:1fr;}
+    .admin-row{grid-template-columns:1fr;}
+    .form-grid{grid-template-columns:1fr;}
+  }
+  @media(max-width:480px){
+    .gallery-grid{columns:1;}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-logo" id="site-logo">Musky <span>Nails</span></div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#booking">Book</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Book Appointment</button>
+  <button class="hamburger" onclick="document.getElementById('mobileMenu').classList.add('open')">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="close-menu" onclick="document.getElementById('mobileMenu').classList.remove('open')">✕</button>
+  <a href="#services" onclick="document.getElementById('mobileMenu').classList.remove('open')">Services</a>
+  <a href="#gallery" onclick="document.getElementById('mobileMenu').classList.remove('open')">Gallery</a>
+  <a href="#reviews" onclick="document.getElementById('mobileMenu').classList.remove('open')">Reviews</a>
+  <a href="#booking" onclick="document.getElementById('mobileMenu').classList.remove('open')">Book Now</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grain"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow" id="hero-eyebrow">✦ Ahmedabad — Love Your Nails</p>
+    <h1 class="hero-title" id="hero-title">Make Them Look <em>Beautiful.</em></h1>
+    <p class="hero-sub" id="hero-sub">Your nails aren't going to change the world,<br>but the woman who wears them will.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">Explore Services</button>
+      <button class="btn-ghost" onclick="document.getElementById('gallery').scrollIntoView({behavior:'smooth'})">View Gallery</button>
+    </div>
+  </div>
+  <div class="scroll-arrow">↓</div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track" id="marqueeTrack">
+    <span>✦ Gel Polish</span><span>✦ Hand Spa</span><span>✦ Dry Manicure</span><span>✦ Acrylic Extension</span><span>✦ Polygel Extension</span><span>✦ Dry Pedicure</span><span>✦ Permanent Extension</span><span>✦ 20% Off New Clients</span>
+    <span>✦ Gel Polish</span><span>✦ Hand Spa</span><span>✦ Dry Manicure</span><span>✦ Acrylic Extension</span><span>✦ Polygel Extension</span><span>✦ Dry Pedicure</span><span>✦ Permanent Extension</span><span>✦ 20% Off New Clients</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="center reveal">
+    <span class="section-label">What We Offer</span>
+    <h2 class="section-title">Our Signature Services</h2>
+    <p class="section-sub">Crafted for every mood, every occasion, every version of you.</p>
+  </div>
+  <div class="services-grid" id="servicesGrid"></div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" style="background:var(--surface);">
+  <div class="center reveal">
+    <span class="section-label">Our Work</span>
+    <h2 class="section-title">The Gallery</h2>
+    <p class="section-sub">A glimpse into the art we create, one nail at a time.</p>
+  </div>
+  <div class="gallery-grid" id="galleryGrid"></div>
+  <div style="text-align:center;margin-top:2.5rem;">
+    <button class="btn-ghost" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Book Your Look →</button>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="center reveal">
+    <span class="section-label">Client Love</span>
+    <h2 class="section-title">What They're Saying</h2>
+    <p class="section-sub">Real words from real clients who left glowing — literally.</p>
+  </div>
+  <div class="reviews-track" id="reviewsTrack"></div>
+  <!-- PUBLIC REVIEW FORM -->
+  <div style="max-width:500px;margin:3rem auto 0;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:2rem;" class="reveal">
+    <h3 style="font-family:'Playfair Display',serif;margin-bottom:1.5rem;font-size:1.3rem;">Leave a Review ✨</h3>
+    <div class="admin-field"><label>YOUR NAME</label><input type="text" id="pubReviewName" placeholder="e.g. Priya S."/></div>
+    <div class="admin-field"><label>RATING</label>
+      <select id="pubReviewRating">
+        <option value="5">⭐⭐⭐⭐⭐ — Absolutely loved it!</option>
+        <option value="4">⭐⭐⭐⭐ — Really great</option>
+        <option value="3">⭐⭐⭐ — Pretty good</option>
+      </select>
+    </div>
+    <div class="admin-field"><label>YOUR REVIEW</label><textarea id="pubReviewText" placeholder="Share your experience..."></textarea></div>
+    <button class="admin-btn primary" style="width:100%;margin-top:.5rem;" onclick="submitPublicReview()">Submit Review</button>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" style="background:var(--surface);">
+  <div style="max-width:900px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;" class="reveal">
+    <div>
+      <span class="section-label">Our Story</span>
+      <h2 class="section-title" id="about-title">Love Your Nails</h2>
+      <p style="color:var(--muted);line-height:1.8;margin-bottom:1.5rem;" id="about-text">At Musky Nails, we believe every set of nails tells a story. Based in Ahmedabad, we bring salon-grade luxury to every client — from dry manicures and hand spas to permanent extensions and gel polish that lasts.</p>
+      <p style="color:var(--muted);line-height:1.8;">Our certified technicians combine artistry with precision, using only premium, skin-safe products to ensure your nails not only look stunning but stay healthy.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;text-align:center;">
+        <div style="font-family:'Playfair Display',serif;font-size:2.5rem;color:var(--rose);" id="stat1-num">500+</div>
+        <div style="color:var(--muted);font-size:.85rem;margin-top:.3rem;" id="stat1-label">Happy Clients</div>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;text-align:center;">
+        <div style="font-family:'Playfair Display',serif;font-size:2.5rem;color:var(--rose);" id="stat2-num">3+</div>
+        <div style="color:var(--muted);font-size:.85rem;margin-top:.3rem;" id="stat2-label">Years of Artistry</div>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;text-align:center;">
+        <div style="font-family:'Playfair Display',serif;font-size:2.5rem;color:var(--rose);" id="stat3-num">20+</div>
+        <div style="color:var(--muted);font-size:.85rem;margin-top:.3rem;" id="stat3-label">Nail Designs</div>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;text-align:center;">
+        <div style="font-family:'Playfair Display',serif;font-size:2.5rem;color:var(--rose);" id="stat4-num">100%</div>
+        <div style="color:var(--muted);font-size:.85rem;margin-top:.3rem;" id="stat4-label">Premium Products</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking" class="booking-section">
+  <div class="booking-inner reveal">
+    <span class="section-label">Reserve Your Spot</span>
+    <h2 class="section-title">Book an Appointment</h2>
+    <p style="color:var(--muted);">Ready for your next look? Fill in below and we'll confirm shortly.</p>
+    <p style="display:inline-block;margin-top:1rem;background:var(--rose);color:#fff;padding:.4rem 1.2rem;border-radius:50px;font-size:.8rem;letter-spacing:.05em;">🎉 20% OFF for New Clients</p>
+    <div class="form-grid">
+      <div class="form-group"><label>FULL NAME</label><input type="text" id="bName" placeholder="Your name"/></div>
+      <div class="form-group"><label>PHONE</label><input type="tel" id="bPhone" placeholder="+91 XXXXX XXXXX"/></div>
+      <div class="form-group"><label>SERVICE</label>
+        <select id="bService"><option value="">Select a service...</option></select>
+      </div>
+      <div class="form-group"><label>PREFERRED DATE</label><input type="date" id="bDate"/></div>
+      <div class="form-group full"><label>MESSAGE</label><textarea id="bMsg" placeholder="Any special requests or nail art ideas?"></textarea></div>
+    </div>
+    <button class="submit-btn" onclick="submitBooking()">Confirm Appointment ✨</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <span class="nav-logo">Musky <span>Nails</span></span>
+    <p class="footer-tagline" id="footer-tagline">Make them look beautiful. Luxury nail care in Ahmedabad.</p>
+    <div class="socials">
+      <a class="social-btn" href="https://www.instagram.com/musky_nails_9" target="_blank">📸</a>
+      <a class="social-btn" href="#" target="_blank">📘</a>
+      <a class="social-btn" href="https://wa.me/918735001988" target="_blank">💬</a>
+    </div>
+  </div>
+  <div class="footer-col">
+    <h4>NAVIGATE</h4>
+    <ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#booking">Book Now</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>HOURS</h4>
+    <ul>
+      <li><a href="#">Mon–Sat: 10AM–8PM</a></li>
+      <li><a href="#">Sun: 11AM–6PM</a></li>
+    </ul>
+    <h4 style="margin-top:1.5rem;">CONTACT</h4>
+    <ul>
+      <li><a href="https://www.instagram.com/musky_nails_9" target="_blank">@musky_nails_9</a></li>
+      <li><a href="tel:8735001988">📞 8735001988</a></li>
+      <li><a href="#">📍 Ahmedabad, Gujarat</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">© 2025 Musky Nails. All rights reserved. Made with ♥</div>
+
+<!-- WHATSAPP FLOAT -->
+<a class="wa-fab" href="https://wa.me/918735001988" target="_blank" title="Chat on WhatsApp">💬</a>
+
+<!-- ADMIN FAB -->
+<button class="admin-fab" onclick="openAdmin()" title="Admin Panel">⚙️</button>
+
+<!-- ADMIN PANEL -->
+<div class="admin-overlay" id="adminOverlay">
+  <div class="admin-panel">
+    <div class="admin-header">
+      <h2>⚙️ Admin Panel</h2>
+      <button class="admin-close" onclick="closeAdmin()">✕</button>
+    </div>
+    <div class="admin-tabs">
+      <button class="tab-btn active" onclick="switchTab('services')">Services</button>
+      <button class="tab-btn" onclick="switchTab('gallery')">Gallery</button>
+      <button class="tab-btn" onclick="switchTab('reviews')">Reviews</button>
+      <button class="tab-btn" onclick="switchTab('content')">Content</button>
+      <button class="tab-btn" onclick="switchTab('theme')">Theme</button>
+    </div>
+
+    <!-- SERVICES TAB -->
+    <div class="tab-content active" id="tab-services">
+      <h3 style="margin-bottom:1.2rem;font-family:'Playfair Display',serif;">Manage Services</h3>
+      <div class="admin-row">
+        <div class="admin-field"><label>SERVICE NAME</label><input type="text" id="svcName" placeholder="e.g. Gel Manicure"/></div>
+        <div class="admin-field"><label>PRICE</label><input type="text" id="svcPrice" placeholder="e.g. ₹799"/></div>
+      </div>
+      <div class="admin-field"><label>DESCRIPTION</label><textarea id="svcDesc" placeholder="Short description of the service..."></textarea></div>
+      <div class="admin-field"><label>ICON (emoji)</label><input type="text" id="svcIcon" placeholder="e.g. 💅"/></div>
+      <button class="admin-btn primary" onclick="addService()">+ Add Service</button>
+      <div class="admin-list" id="adminServiceList"></div>
+    </div>
+
+    <!-- GALLERY TAB -->
+    <div class="tab-content" id="tab-gallery">
+      <h3 style="margin-bottom:1.2rem;font-family:'Playfair Display',serif;">Manage Gallery</h3>
+      <div class="admin-field"><label>IMAGE URL</label><input type="text" id="galUrl" placeholder="https://... (paste image link)"/></div>
+      <div class="admin-field"><label>CAPTION (optional)</label><input type="text" id="galCaption" placeholder="e.g. Summer Ombre Set"/></div>
+      <button class="admin-btn primary" onclick="addGalleryItem()">+ Add Photo</button>
+      <div class="admin-list" id="adminGalleryList"></div>
+    </div>
+
+    <!-- REVIEWS TAB -->
+    <div class="tab-content" id="tab-reviews">
+      <h3 style="margin-bottom:1.2rem;font-family:'Playfair Display',serif;">Manage Reviews</h3>
+      <div class="admin-row">
+        <div class="admin-field"><label>CLIENT NAME</label><input type="text" id="revName" placeholder="e.g. Priya S."/></div>
+        <div class="admin-field"><label>RATING</label>
+          <select id="revRating">
+            <option value="5">⭐⭐⭐⭐⭐</option>
+            <option value="4">⭐⭐⭐⭐</option>
+            <option value="3">⭐⭐⭐</option>
+          </select>
+        </div>
+      </div>
+      <div class="admin-field"><label>REVIEW TEXT</label><textarea id="revText" placeholder="Write or paste the review..."></textarea></div>
+      <button class="admin-btn primary" onclick="addReview()">+ Add Review</button>
+      <div class="admin-list" id="adminReviewList"></div>
+    </div>
+
+    <!-- CONTENT TAB -->
+    <div class="tab-content" id="tab-content">
+      <h3 style="margin-bottom:1.2rem;font-family:'Playfair Display',serif;">Edit Content</h3>
+      <div class="admin-field"><label>HERO EYEBROW TEXT</label><input type="text" id="editEyebrow" placeholder="e.g. ✦ Luxury Nail Studio"/></div>
+      <div class="admin-field"><label>HERO HEADLINE</label><input type="text" id="editTitle" placeholder="e.g. Where Nails Become Art."/></div>
+      <div class="admin-field"><label>HERO SUBTITLE</label><textarea id="editSub" placeholder="Hero subtitle text..."></textarea></div>
+      <div class="admin-field"><label>ABOUT SECTION TEXT</label><textarea id="editAbout" placeholder="About us description..."></textarea></div>
+      <div class="admin-field"><label>FOOTER TAGLINE</label><input type="text" id="editFooter" placeholder="e.g. Where nails become art."/></div>
+      <div class="admin-field"><label>WHATSAPP NUMBER</label><input type="text" id="editWa" placeholder="e.g. 919876543210"/></div>
+      <div class="admin-field"><label>INSTAGRAM HANDLE</label><input type="text" id="editInsta" placeholder="e.g. musky_nails_9"/></div>
+      <button class="admin-btn primary" onclick="saveContent()">Save Content</button>
+    </div>
+
+    <!-- THEME TAB -->
+    <div class="tab-content" id="tab-theme">
+      <h3 style="margin-bottom:1.2rem;font-family:'Playfair Display',serif;">Customize Theme</h3>
+      <div class="admin-field">
+        <label>ACCENT COLOR (Rose Gold)</label>
+        <div class="color-picker-row">
+          <input type="color" id="colorRose" value="#1A1A1A" oninput="liveColor('--rose',this.value)"/>
+          <span style="color:var(--muted);font-size:.85rem;">Primary accent — buttons, prices, highlights</span>
+        </div>
+      </div>
+      <div class="admin-field">
+        <label>SECONDARY COLOR (Mauve)</label>
+        <div class="color-picker-row">
+          <input type="color" id="colorMauve" value="#4D4D4D" oninput="liveColor('--mauve',this.value)"/>
+          <span style="color:var(--muted);font-size:.85rem;">Hover states, secondary accents</span>
+        </div>
+      </div>
+      <div class="admin-field">
+        <label>BACKGROUND COLOR</label>
+        <div class="color-picker-row">
+          <input type="color" id="colorBg" value="#FAFAF8" oninput="liveColor('--bg',this.value)"/>
+          <span style="color:var(--muted);font-size:.85rem;">Main background</span>
+        </div>
+      </div>
+      <div class="admin-field">
+        <label>TEXT COLOR</label>
+        <div class="color-picker-row">
+          <input type="color" id="colorCream" value="#1A1A1A" oninput="liveColor('--cream',this.value)"/>
+          <span style="color:var(--muted);font-size:.85rem;">Primary text</span>
+        </div>
+      </div>
+      <div class="admin-field">
+        <label>SITE NAME</label>
+        <input type="text" id="editSiteName" placeholder="e.g. Musky Nails"/>
+      </div>
+      <button class="admin-btn primary" onclick="saveTheme()">Apply Theme</button>
+      <button class="admin-btn danger" style="margin-left:.5rem;" onclick="resetTheme()">Reset to Default</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ── DATA STORE ──
+let store = JSON.parse(localStorage.getItem('muskyStore') || 'null') || {
+  services:[
+    {id:1,name:'Gel Polish on Hand',price:'₹499',desc:'Long-lasting gel polish application for hands, chip-free shine.',icon:'💅'},
+    {id:2,name:'Gel Polish on Feet',price:'₹499',desc:'Salon-grade gel polish for feet, smooth and glossy finish.',icon:'🦶'},
+    {id:3,name:'Temporary Extension',price:'₹799',desc:'Flexible, natural-looking extensions for a short-term glam look.',icon:'✨'},
+    {id:4,name:'Permanent Extension',price:'₹999',desc:'Durable, long-lasting extensions built to last weeks.',icon:'💎'},
+    {id:5,name:'Acrylic Extension',price:'₹999',desc:'Strong, sculpted acrylic extensions for dramatic, defined length.',icon:'🎨'},
+    {id:6,name:'Polygel Extension',price:'₹1,199',desc:'Lightweight, flexible polygel for a natural yet sturdy finish.',icon:'🌸'},
+    {id:7,name:'Dry Manicure',price:'On request',desc:'Classic nail shaping and grooming, no water needed.',icon:'🪞'},
+    {id:8,name:'Hand Spa',price:'On request',desc:'Relaxing hand treatment to soften and rejuvenate skin.',icon:'🤲'},
+    {id:9,name:'Polish Change',price:'On request',desc:'Quick refresh with a brand-new polish color.',icon:'🔄'},
+    {id:10,name:'Dry Pedicure',price:'On request',desc:'Foot grooming and care treatment, no soak required.',icon:'👣'},
+  ],
+  gallery:[
+    {id:1,url:'https://images.unsplash.com/photo-1604654894610-df63bc536371?w=400',caption:'Ombre Rose Set'},
+    {id:2,url:'https://images.unsplash.com/photo-1604654894610-df63bc536371?w=300',caption:'French Tips'},
+    {id:3,url:'https://images.unsplash.com/photo-1604654894610-df63bc536371?w=350',caption:'3D Floral Art'},
+    {id:4,url:'https://images.unsplash.com/photo-1604654894610-df63bc536371?w=280',caption:'Gel Manicure'},
+    {id:5,url:'https://images.unsplash.com/photo-1604654894610-df63bc536371?w=320',caption:'Nude Extensions'},
+  ],
+  reviews:[
+    {id:1,name:'Priya S.',rating:5,text:'Absolutely obsessed with my nails! The 3D floral art was beyond what I imagined. Musky Nails is my forever salon! 💅'},
+    {id:2,name:'Ria M.',rating:5,text:'The gel manicure lasted over 3 weeks without a single chip. The attention to detail is unmatched. Will definitely be back!'},
+    {id:3,name:'Kavya T.',rating:5,text:'Such a relaxing experience. The spa pedicure was heavenly and my nails look like a work of art. Highly recommend!'},
+  ],
+  content:{
+    eyebrow:'✦ Ahmedabad — Love Your Nails',
+    title:'Make Them Look Beautiful.',
+    sub:'Your nails aren\\'t going to change the world, but the woman who wears them will.',
+    about:'At Musky Nails, we believe every set of nails tells a story. Based in Ahmedabad, we bring salon-grade luxury to every client — from dry manicures and hand spas to permanent extensions and gel polish that lasts.',
+    footer:'Make them look beautiful. Luxury nail care in Ahmedabad.',
+    wa:'918735001988',insta:'musky_nails_9'
+  },
+  theme:{rose:'#1A1A1A',mauve:'#4D4D4D',bg:'#FAFAF8',cream:'#1A1A1A',siteName:'Musky Nails'}
+};
+
+function save(){localStorage.setItem('muskyStore',JSON.stringify(store));}
+
+// ── RENDER ──
+function renderAll(){renderServices();renderGallery();renderReviews();applyContent();applyTheme();populateBookingSelect();renderAdminLists();}
+
+function renderServices(){
+  const g=document.getElementById('servicesGrid');
+  const sel=document.getElementById('bService');
+  g.innerHTML='';
+  store.services.forEach(s=>{
+    g.innerHTML+=`<div class="service-card reveal">
+      <div class="service-icon">${s.icon}</div>
+      <div class="service-name">${s.name}</div>
+      <div class="service-desc">${s.desc}</div>
+      <div class="service-price">${s.price}</div>
+    </div>`;
+  });
+  initReveal();
+}
+
+function renderGallery(){
+  const g=document.getElementById('galleryGrid');
+  g.innerHTML='';
+  store.gallery.forEach(i=>{
+    g.innerHTML+=`<div class="gallery-item reveal">
+      <img src="${i.url}" alt="${i.caption}" loading="lazy" onerror="this.src='https://via.placeholder.com/400x300/F0EFEB/1A1A1A?text=Nail+Art'"/>
+      <div class="gallery-overlay"><span>👁</span></div>
+    </div>`;
+  });
+  initReveal();
+}
+
+function renderReviews(){
+  const t=document.getElementById('reviewsTrack');
+  t.innerHTML='';
+  store.reviews.forEach(r=>{
+    const stars='⭐'.repeat(parseInt(r.rating));
+    t.innerHTML+=`<div class="review-card">
+      <div class="stars">${stars}</div>
+      <div class="review-text">"${r.text}"</div>
+      <div class="review-author">— ${r.name}</div>
+    </div>`;
+  });
+}
+
+function applyContent(){
+  const c=store.content;
+  if(c.eyebrow) document.getElementById('hero-eyebrow').textContent=c.eyebrow;
+  if(c.title) document.getElementById('hero-title').innerHTML=c.title.includes('Art.')?c.title.replace('Art.','<em>Art.</em>'):c.title.replace(/(\w+\.)$/,'<em>$1</em>');
+  if(c.sub) document.getElementById('hero-sub').textContent=c.sub;
+  if(c.about) document.getElementById('about-text').textContent=c.about;
+  if(c.footer) document.getElementById('footer-tagline').textContent=c.footer;
+  if(c.wa){document.querySelectorAll('.wa-fab').forEach(el=>el.href=`https://wa.me/${c.wa}`);}
+  if(c.insta){document.querySelector('footer .socials a').href=`https://www.instagram.com/${c.insta}`;}
+}
+
+function applyTheme(){
+  const t=store.theme;
+  document.documentElement.style.setProperty('--rose',t.rose||'#1A1A1A');
+  document.documentElement.style.setProperty('--mauve',t.mauve||'#4D4D4D');
+  document.documentElement.style.setProperty('--bg',t.bg||'#FAFAF8');
+  document.documentElement.style.setProperty('--cream',t.cream||'#1A1A1A');
+  if(t.siteName){
+    document.getElementById('site-logo').innerHTML=`${t.siteName.split(' ')[0]} <span>${t.siteName.split(' ').slice(1).join(' ')||'Nails'}</span>`;
+    document.title=t.siteName;
+  }
+}
+
+function liveColor(v,val){document.documentElement.style.setProperty(v,val);}
+
+function populateBookingSelect(){
+  const sel=document.getElementById('bService');
+  sel.innerHTML='<option value="">Select a service...</option>';
+  store.services.forEach(s=>{sel.innerHTML+=`<option value="${s.name}">${s.name} — ${s.price}</option>`;});
+}
+
+// ── ADMIN LISTS ──
+function renderAdminLists(){
+  // Services
+  const sl=document.getElementById('adminServiceList');
+  sl.innerHTML='';
+  store.services.forEach(s=>{
+    sl.innerHTML+=`<div class="admin-item">
+      <div class="admin-item-info"><strong>${s.icon} ${s.name}</strong><small>${s.price} — ${s.desc}</small></div>
+      <div class="admin-item-actions"><button class="admin-btn danger" onclick="deleteService(${s.id})">Remove</button></div>
+    </div>`;
+  });
+  // Gallery
+  const gl=document.getElementById('adminGalleryList');
+  gl.innerHTML='';
+  store.gallery.forEach(i=>{
+    gl.innerHTML+=`<div class="admin-item">
+      <img class="preview-img" src="${i.url}" onerror="this.style.display='none'"/>
+      <div class="admin-item-info"><strong>${i.caption||'Untitled'}</strong></div>
+      <div class="admin-item-actions"><button class="admin-btn danger" onclick="deleteGallery(${i.id})">Remove</button></div>
+    </div>`;
+  });
+  // Reviews
+  const rl=document.getElementById('adminReviewList');
+  rl.innerHTML='';
+  store.reviews.forEach(r=>{
+    rl.innerHTML+=`<div class="admin-item">
+      <div class="admin-item-info"><strong>${r.name} ${'⭐'.repeat(r.rating)}</strong><small>${r.text.slice(0,60)}...</small></div>
+      <div class="admin-item-actions"><button class="admin-btn danger" onclick="deleteReview(${r.id})">Remove</button></div>
+    </div>`;
+  });
+  // Populate content fields
+  const c=store.content;
+  document.getElementById('editEyebrow').value=c.eyebrow||'';
+  document.getElementById('editTitle').value=c.title||'';
+  document.getElementById('editSub').value=c.sub||'';
+  document.getElementById('editAbout').value=c.about||'';
+  document.getElementById('editFooter').value=c.footer||'';
+  document.getElementById('editWa').value=c.wa||'';
+  document.getElementById('editInsta').value=c.insta||'';
+  // Theme
+  const t=store.theme;
+  document.getElementById('colorRose').value=t.rose||'#C9956A';
+  document.getElementById('colorMauve').value=t.mauve||'#9E6B7F';
+  document.getElementById('colorBg').value=t.bg||'#1C1412';
+  document.getElementById('colorCream').value=t.cream||'#F5EDE3';
+  document.getElementById('editSiteName').value=t.siteName||'Musky Nails';
+}
+
+// ── ADD/DELETE ──
+function addService(){
+  const n=document.getElementById('svcName').value.trim();
+  const p=document.getElementById('svcPrice').value.trim();
+  const d=document.getElementById('svcDesc').value.trim();
+  const ic=document.getElementById('svcIcon').value.trim()||'💅';
+  if(!n||!p){toast('Please fill service name and price');return;}
+  store.services.push({id:Date.now(),name:n,price:p,desc:d,icon:ic});
+  save();renderAll();
+  document.getElementById('svcName').value='';document.getElementById('svcPrice').value='';document.getElementById('svcDesc').value='';document.getElementById('svcIcon').value='';
+  toast('Service added ✓');
+}
+function deleteService(id){store.services=store.services.filter(s=>s.id!==id);save();renderAll();toast('Service removed');}
+
+function addGalleryItem(){
+  const u=document.getElementById('galUrl').value.trim();
+  const c=document.getElementById('galCaption').value.trim();
+  if(!u){toast('Please enter an image URL');return;}
+  store.gallery.push({id:Date.now(),url:u,caption:c});
+  save();renderAll();
+  document.getElementById('galUrl').value='';document.getElementById('galCaption').value='';
+  toast('Photo added ✓');
+}
+function deleteGallery(id){store.gallery=store.gallery.filter(i=>i.id!==id);save();renderAll();toast('Photo removed');}
+
+function addReview(){
+  const n=document.getElementById('revName').value.trim();
+  const r=document.getElementById('revRating').value;
+  const t=document.getElementById('revText').value.trim();
+  if(!n||!t){toast('Please fill name and review');return;}
+  store.reviews.push({id:Date.now(),name:n,rating:parseInt(r),text:t});
+  save();renderAll();
+  document.getElementById('revName').value='';document.getElementById('revText').value='';
+  toast('Review added ✓');
+}
+function deleteReview(id){store.reviews=store.reviews.filter(r=>r.id!==id);save();renderAll();toast('Review removed');}
+
+function submitPublicReview(){
+  const n=document.getElementById('pubReviewName').value.trim();
+  const r=document.getElementById('pubReviewRating').value;
+  const t=document.getElementById('pubReviewText').value.trim();
+  if(!n||!t){toast('Please fill in your name and review');return;}
+  store.reviews.push({id:Date.now(),name:n,rating:parseInt(r),text:t});
+  save();renderReviews();
+  document.getElementById('pubReviewName').value='';document.getElementById('pubReviewText').value='';
+  toast('Thank you for your review! ✨');
+}
+
+function saveContent(){
+  store.content={
+    eyebrow:document.getElementById('editEyebrow').value,
+    title:document.getElementById('editTitle').value,
+    sub:document.getElementById('editSub').value,
+    about:document.getElementById('editAbout').value,
+    footer:document.getElementById('editFooter').value,
+    wa:document.getElementById('editWa').value,
+    insta:document.getElementById('editInsta').value,
+  };
+  save();applyContent();toast('Content saved ✓');
+}
+
+function saveTheme(){
+  store.theme={
+    rose:document.getElementById('colorRose').value,
+    mauve:document.getElementById('colorMauve').value,
+    bg:document.getElementById('colorBg').value,
+    cream:document.getElementById('colorCream').value,
+    siteName:document.getElementById('editSiteName').value||'Musky Nails'
+  };
+  save();applyTheme();toast('Theme applied ✓');
+}
+
+function resetTheme(){
+  store.theme={rose:'#1A1A1A',mauve:'#4D4D4D',bg:'#FAFAF8',cream:'#1A1A1A',siteName:'Musky Nails'};
+  save();applyTheme();renderAdminLists();toast('Theme reset ✓');
+}
+
+// ── BOOKING ──
+function submitBooking(){
+  const n=document.getElementById('bName').value.trim();
+  const p=document.getElementById('bPhone').value.trim();
+  const s=document.getElementById('bService').value;
+  if(!n||!p||!s){toast('Please fill name, phone and service');return;}
+  toast('✨ Appointment requested! We\'ll confirm shortly.');
+  document.getElementById('bName').value='';document.getElementById('bPhone').value='';
+  document.getElementById('bService').value='';document.getElementById('bDate').value='';document.getElementById('bMsg').value='';
+}
+
+// ── ADMIN UI ──
+function openAdmin(){document.getElementById('adminOverlay').classList.add('open');}
+function closeAdmin(){document.getElementById('adminOverlay').classList.remove('open');}
+function switchTab(name){
+  document.querySelectorAll('.tab-btn').forEach((b,i)=>{b.classList.toggle('active',['services','gallery','reviews','content','theme'][i]===name);});
+  document.querySelectorAll('.tab-content').forEach(c=>{c.classList.toggle('active',c.id===`tab-${name}`);});
+  renderAdminLists();
+}
+
+// ── TOAST ──
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+// ── SCROLL ──
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>60);
+});
+
+// ── REVEAL ──
+function initReveal(){
+  document.querySelectorAll('.reveal').forEach(el=>{
+    if(!el.classList.contains('visible')){
+      const obs=new IntersectionObserver(([e])=>{if(e.isIntersecting){el.classList.add('visible');obs.disconnect();}},{threshold:.15});
+      obs.observe(el);
+    }
+  });
+}
+
+// ── INIT ──
+renderAll();
+initReveal();
+</script>
+</body>
+</html>
