@@ -58,17 +58,7 @@ const DEFAULT_STORE: Store = {
     { id: 9, name: 'Polish Change', price: 'On request', desc: 'Quick refresh with a brand-new polish color.', icon: '🔄' },
     { id: 10, name: 'Dry Pedicure', price: 'On request', desc: 'Foot grooming and care treatment, no soak required.', icon: '👣' },
   ],
-  gallery: [
-    { id: 1, url: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?w=600&auto=format&fit=crop&q=80', caption: 'Ombre Rose Set' },
-    { id: 2, url: 'https://images.unsplash.com/photo-1604655855624-32a77d7b7f62?w=500&auto=format&fit=crop&q=80', caption: 'French Tips' },
-    { id: 3, url: 'https://images.unsplash.com/photo-1519014816548-bf5fe059798b?w=600&auto=format&fit=crop&q=80', caption: '3D Floral Art' },
-    { id: 4, url: 'https://images.unsplash.com/photo-1583604941012-9a5f2fb8c6cc?w=500&auto=format&fit=crop&q=80', caption: 'Gel Manicure' },
-    { id: 5, url: 'https://images.unsplash.com/photo-1604655280080-14f5ed396b09?w=600&auto=format&fit=crop&q=80', caption: 'Nude Extensions' },
-    { id: 6, url: 'https://images.unsplash.com/photo-1604655856399-a459e5e44a74?w=500&auto=format&fit=crop&q=80', caption: 'Minimalist Whites' },
-    { id: 7, url: 'https://images.unsplash.com/photo-1508626895491-6f6673c7d8a0?w=600&auto=format&fit=crop&q=80', caption: 'Classic Red Gel' },
-    { id: 8, url: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?w=400&auto=format&fit=crop&q=80', caption: 'Pastel Spring Set' },
-    { id: 9, url: 'https://images.unsplash.com/photo-1604655855624-32a77d7b7f62?w=550&auto=format&fit=crop&q=80', caption: 'Acrylic Glam' },
-  ],
+  gallery: [],
   reviews: [
     { id: 1, name: 'Priya S.', rating: 5, text: 'Absolutely obsessed with my nails! The 3D floral art was beyond what I imagined. Musky Nails is my forever salon!' },
     { id: 2, name: 'Ria M.', rating: 5, text: 'The gel manicure lasted over 3 weeks without a single chip. The attention to detail is unmatched. Will definitely be back!' },
